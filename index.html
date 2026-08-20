@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Ladder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Word <span>Ladder</span></h1>
+    <p class="subtitle">Change one letter at a time to climb from the start word to the target.</p>
+  </header>
+
+  <div class="controls">
+    <div class="control-group">
+      <span class="control-label">Length</span>
+      <div class="segmented" id="length-toggle">
+        <button data-value="4" class="active">4</button>
+        <button data-value="5">5</button>
+      </div>
+    </div>
+    <div class="control-group">
+      <span class="control-label">Difficulty</span>
+      <div class="segmented" id="difficulty-toggle">
+        <button data-value="easy" class="active">Easy</button>
+        <button data-value="medium">Medium</button>
+        <button data-value="hard">Hard</button>
+      </div>
+    </div>
+    <button id="new-game" class="primary-btn">New Game</button>
+  </div>
+
+  <div class="board">
+    <div class="target-card">
+      <span class="label">Target</span>
+      <div id="target-word" class="word-display target"></div>
+    </div>
+
+    <div id="ladder" class="ladder"></div>
+
+    <form id="guess-form" class="guess-form" autocomplete="off">
+      <input id="guess-input" type="text" maxlength="6" placeholder="Type next word..." autocomplete="off" spellcheck="false">
+      <button type="submit" class="primary-btn">Go</button>
+    </form>
+
+    <div id="message" class="message"></div>
+
+    <div class="footer-actions">
+      <button id="hint-btn" class="ghost-btn">Hint</button>
+      <span class="stats">Moves: <b id="move-count">0</b> &middot; Best possible: <b id="best-count">-</b> &middot; Hints used: <b id="hint-count">0</b></span>
+    </div>
+  </div>
+</div>
+
+<script src="words.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
